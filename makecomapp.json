@@ -1,0 +1,108 @@
+{
+    "fileVersion": 1,
+    "generalCodeFiles": {
+        "base": "general/base.iml.json",
+        "common": "general/common.json",
+        "readme": "README.md",
+        "groups": "modules/groups.json"
+    },
+    "components": {
+        "connection": {
+            "connection1": {
+                "label": "Api key connections",
+                "connectionType": "basic",
+                "codeFiles": {
+                    "communication": "connections/connection1/connection1.communication.iml.json",
+                    "params": "connections/connection1/connection1.params.iml.json",
+                    "common": "connections/connection1/connection1.common.json"
+                }
+            }
+        },
+        "module": {
+            "Campaigns": {
+                "label": "Campaigns",
+                "description": "Campaigns",
+                "moduleType": "search",
+                "connection": "connection1",
+                "altConnection": null,
+                "codeFiles": {
+                    "communication": "modules/campaigns/campaigns.communication.iml.json",
+                    "staticParams": "modules/campaigns/campaigns.static-params.iml.json",
+                    "mappableParams": "modules/campaigns/campaigns.mappable-params.iml.json",
+                    "interface": "modules/campaigns/campaigns.interface.iml.json",
+                    "samples": "modules/campaigns/campaigns.samples.iml.json",
+                    "scope": "modules/campaigns/campaigns.scope.iml.json"
+                }
+            },
+            "health": {
+                "label": "HealthCheck",
+                "description": "just try connect",
+                "moduleType": "action",
+                "actionCrud": "read",
+                "connection": null,
+                "altConnection": null,
+                "codeFiles": {
+                    "communication": "modules/health/health.communication.iml.json",
+                    "staticParams": "modules/health/health.static-params.iml.json",
+                    "mappableParams": "modules/health/health.mappable-params.iml.json",
+                    "interface": "modules/health/health.interface.iml.json",
+                    "samples": "modules/health/health.samples.iml.json",
+                    "scope": "modules/health/health.scope.iml.json"
+                }
+            },
+            "HealthCheck2": {
+                "label": "HealthCheck2",
+                "description": "just try connect 2",
+                "moduleType": "action",
+                "actionCrud": "read",
+                "connection": "connection1",
+                "altConnection": null,
+                "codeFiles": {
+                    "communication": "modules/health-check2/health-check2.communication.iml.json",
+                    "staticParams": "modules/health-check2/health-check2.static-params.iml.json",
+                    "mappableParams": "modules/health-check2/health-check2.mappable-params.iml.json",
+                    "interface": "modules/health-check2/health-check2.interface.iml.json",
+                    "samples": "modules/health-check2/health-check2.samples.iml.json",
+                    "scope": "modules/health-check2/health-check2.scope.iml.json"
+                }
+            }
+        },
+        "function": {},
+        "rpc": {},
+        "webhook": {}
+    },
+    "origins": [
+        {
+            "label": "Origin",
+            "baseUrl": "https://us2.make.com/api",
+            "appId": "outreach-enwbd2",
+            "appVersion": 1,
+            "idMapping": {
+                "connection": [
+                    {
+                        "local": "connection1",
+                        "remote": "outreach-enwbd2"
+                    }
+                ],
+                "module": [
+                    {
+                        "local": "Campaigns",
+                        "remote": "Campaigns"
+                    },
+                    {
+                        "local": "health",
+                        "remote": "health"
+                    },
+                    {
+                        "local": "HealthCheck2",
+                        "remote": "HealthCheck2"
+                    }
+                ],
+                "function": [],
+                "rpc": [],
+                "webhook": []
+            },
+            "apikeyFile": "../.secrets/apikey"
+        }
+    ]
+}
